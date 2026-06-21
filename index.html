@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nattamol Ice Cream — ไอศกรีมโฮมเมด ละลายใจทุกคำ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,500;1,600&family=Quicksand:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-light:#f6d6ee;
+    --pink:#e7b3df;
+    --pink-deep:#cf8fc9;
+    --pink-shadow:#b06aa8;
+    --cream:#fff7ec;
+    --cream-deep:#ffe9cf;
+    --cocoa-dark:#3f2317;
+    --cocoa:#7a4426;
+    --cocoa-light:#a9683e;
+    --berry:#c0335a;
+    --berry-dark:#841c3d;
+    --mint:#86c79a;
+    --mint-dark:#4f9367;
+    --ink:#3a1f38;
+    --ink-soft:#6b5169;
+    --gold:#e0973f;
+    --gold-dark:#c97a26;
+    --paper:#fffaf4;
+    --line:rgba(58,31,56,0.12);
+    --dot:rgba(58,31,56,0.06);
+    --shadow-warm:rgba(176,106,168,0.35);
+    --font-display:'Fraunces', serif;
+    --font-body:'Quicksand', sans-serif;
+    --font-mono:'DM Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none;}
+  input,textarea{font-family:inherit;}
+  a{color:inherit;}
+  .container{max-width:1120px; margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:""; width:22px; height:2px; background:var(--gold-dark); display:inline-block; border-radius:2px;}
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(1.7rem, 3.4vw, 2.5rem);
+    color:var(--ink);
+    margin-top:10px;
+    line-height:1.25;
+  }
+  .section-sub{
+    color:var(--ink-soft);
+    font-size:1rem;
+    max-width:520px;
+    margin-top:12px;
+    line-height:1.6;
+  }
+  ::selection{background:var(--gold); color:#fff;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,250,244,0.78);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    transition:box-shadow .3s;
+  }
+  nav.scrolled{box-shadow:0 8px 24px rgba(58,31,56,0.08);}
+  nav .container{display:flex; align-items:center; justify-content:space-between; height:70px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:600; font-size:1.25rem; color:var(--ink);}
+  .logo-mark{width:32px; height:32px;}
+  .nav-links{display:flex; align-items:center; gap:30px; font-size:0.92rem; font-weight:600; color:var(--ink-soft);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--gold-dark);}
+  .nav-cta{
+    background:var(--gold); color:#fff; padding:10px 22px; border-radius:999px;
+    font-weight:700; font-size:0.9rem; box-shadow:0 6px 16px rgba(224,151,63,0.35);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 10px 20px rgba(224,151,63,0.45);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(55% 45% at 18% 12%, rgba(255,255,255,0.4) 0%, transparent 65%),
+      radial-gradient(120% 90% at 50% -10%, var(--pink-light) 0%, var(--pink) 55%, var(--pink-deep) 100%);
+    padding:56px 0 120px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .container{display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; z-index:2;}
+  .hero::before{
+    content:"";
+    position:absolute; width:300px; height:300px; border-radius:50%;
+    top:-130px; left:-90px;
+    background:radial-gradient(circle, rgba(255,255,255,0.5), transparent 72%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-2px; height:90px; z-index:1;
+    background:var(--cream);
+    -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C200,100 400,0 600,40 C800,80 1000,10 1200,50 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+    mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,40 C200,100 400,0 600,40 C800,80 1000,10 1200,50 L1200,120 L0,120 Z'/%3E%3C/svg%3E");
+    -webkit-mask-size:100% 100%; mask-size:100% 100%;
+  }
+  .hero-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.55); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.65);
+    padding:9px 18px; border-radius:999px;
+    font-size:0.78rem; font-weight:700; color:var(--berry-dark);
+    margin-bottom:26px;
+  }
+  .hero-badge span{width:6px; height:6px; border-radius:50%; background:var(--gold); display:inline-block;}
+  .hero-art{width:min(520px, 90%); margin:0 auto;}
+  .hero-art svg{width:100%; height:auto; filter:drop-shadow(0 26px 26px rgba(176,106,168,0.4));}
+  .hero-title{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.3rem, 6vw, 3.6rem);
+    color:var(--ink);
+    margin-top:14px;
+    letter-spacing:0.01em;
+    text-shadow:0 3px 22px rgba(176,106,168,0.4);
+  }
+  .hero-underline{width:150px; height:14px; margin:6px auto 0;}
+  .hero-tagline{
+    margin-top:14px;
+    color:var(--ink-soft);
+    font-size:1.05rem;
+    max-width:430px;
+    line-height:1.7;
+  }
+  .hero-ctas{display:flex; gap:14px; margin-top:30px; flex-wrap:wrap; justify-content:center;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:9px;
+    background:linear-gradient(155deg, var(--cocoa) 0%, var(--cocoa-dark) 75%); color:var(--cream);
+    padding:15px 30px; border-radius:999px; font-weight:700; font-size:0.98rem;
+    box-shadow:0 14px 26px rgba(63,35,23,0.32);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary svg{opacity:0.95; flex-shrink:0;}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 18px 30px rgba(63,35,23,0.4);}
+  .btn-ghost{
+    border:2px solid var(--ink); color:var(--ink);
+    padding:13px 28px; border-radius:999px; font-weight:700; font-size:0.98rem;
+    transition:background .2s, color .2s, transform .2s;
+  }
+  .btn-ghost:hover{background:var(--ink); color:var(--cream); transform:translateY(-3px);}
+
+  .float-bit{position:absolute; opacity:0.85; animation:bob 6s ease-in-out infinite;}
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+
+  /* ---------- FLAVORS ---------- */
+  .flavors{
+    padding:120px 0 70px;
+    background-image:radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+    background-size:24px 24px;
+  }
+  .flavors-head{display:flex; flex-direction:column; align-items:flex-start;}
+  .flavor-grid{
+    margin-top:46px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:22px;
+  }
+  @media (max-width:980px){ .flavor-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:540px){ .flavor-grid{grid-template-columns:1fr;} }
+
+  .flavor-card{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:28px 20px 22px;
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .flavor-card::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
+    background:var(--accent, var(--gold));
+  }
+  .flavor-card:hover{transform:translateY(-7px); box-shadow:0 22px 40px -10px var(--accent-shadow, rgba(58,31,56,0.2)); border-color:transparent;}
+  .flavor-icon{width:72px; height:72px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:16px; box-shadow:inset 0 -6px 10px rgba(0,0,0,0.08);}
+  .flavor-icon svg{width:46px; height:46px;}
+  .fi-cream{background:linear-gradient(145deg,#ffe9cf,#ffd8ad);}
+  .fi-choc{background:linear-gradient(145deg,#caa17e,#8a5a36);}
+  .fi-mint{background:linear-gradient(145deg,#c7ecd2,#86c79a);}
+  .fi-berry{background:linear-gradient(145deg,#f3a9bf,#c0335a);}
+  .flavor-name{font-family:var(--font-display); font-weight:600; font-size:1.18rem; color:var(--ink);}
+  .flavor-desc{color:var(--ink-soft); font-size:0.88rem; line-height:1.55; margin-top:8px; flex-grow:1;}
+  .flavor-price{font-family:var(--font-mono); font-size:0.95rem; color:var(--gold-dark); margin-top:14px; font-weight:500;}
+  .flavor-controls{display:flex; align-items:center; gap:10px; margin-top:14px;}
+  .size-toggle{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; font-size:0.78rem;}
+  .size-toggle button{padding:7px 12px; color:var(--ink-soft); font-weight:600; transition:background .2s, color .2s;}
+  .size-toggle button.active{background:var(--ink); color:#fff;}
+  .qty-stepper{display:flex; align-items:center; gap:8px; margin-top:12px;}
+  .qty-stepper button{
+    width:28px; height:28px; border-radius:50%; border:1px solid var(--line); font-weight:700; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; transition:background .2s;
+  }
+  .qty-stepper button:hover{background:var(--cream-deep);}
+  .qty-stepper span{min-width:18px; text-align:center; font-weight:700;}
+  .add-btn{
+    margin-top:14px; width:100%; padding:11px; border-radius:12px; background:var(--ink); color:#fff;
+    font-weight:700; font-size:0.88rem; transition:background .2s, transform .15s;
+  }
+  .add-btn:hover{background:var(--gold-dark);}
+  .add-btn:active{transform:scale(0.97);}
+
+  /* ---------- ORDER / RECEIPT ---------- */
+  .order{
+    background:linear-gradient(180deg, var(--cream) 0%, #f8e6f2 55%, #f3d6ec 100%);
+    padding:100px 0 140px;
+    position:relative;
+  }
+  .order-grid{
+    margin-top:46px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:flex-start;
+  }
+  @media (max-width:880px){ .order-grid{grid-template-columns:1fr;} }
+
+  .form-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:32px;
+    box-shadow:0 18px 40px -16px rgba(58,31,56,0.18);
+  }
+  .form-card h3{font-family:var(--font-display); font-size:1.3rem; font-weight:600; margin-bottom:18px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-size:0.84rem; font-weight:700; color:var(--ink-soft); margin-bottom:7px;}
+  .field input, .field textarea{
+    width:100%; padding:13px 15px; border:1.5px solid var(--line); border-radius:12px;
+    font-size:0.95rem; color:var(--ink); background:#fff; transition:border-color .2s, box-shadow .2s;
+  }
+  .field input:focus, .field textarea:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(224,151,63,0.18);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field.error input, .field.error textarea{border-color:var(--berry);}
+  .field-error-msg{color:var(--berry); font-size:0.78rem; margin-top:6px; display:none;}
+  .field.error .field-error-msg{display:block;}
+  textarea{resize:vertical; min-height:80px;}
+
+  .confirm-btn{
+    width:100%; padding:16px; border-radius:14px; background:linear-gradient(155deg, var(--cocoa) 0%, var(--cocoa-dark) 75%); color:var(--cream);
+    font-weight:700; font-size:1rem; margin-top:6px;
+    box-shadow:0 14px 26px rgba(63,35,23,0.3); transition:transform .2s, box-shadow .2s;
+  }
+  .confirm-btn:hover{transform:translateY(-2px); box-shadow:0 18px 30px rgba(63,35,23,0.38);}
+  .confirm-btn:disabled{opacity:0.55; cursor:not-allowed; transform:none;}
+
+  /* receipt */
+  .receipt-wrap{position:sticky; top:96px;}
+  .receipt{
+    background:var(--paper);
+    border-radius:20px;
+    padding:30px 26px 18px;
+    box-shadow:0 30px 56px -14px var(--shadow-warm), 0 10px 20px rgba(58,31,56,0.08);
+    position:relative;
+    font-family:var(--font-mono);
+  }
+  .receipt::after{
+    content:"";
+    position:absolute; left:0; right:0; bottom:-13px; height:26px;
+    background:
+      radial-gradient(circle at 10px 0, transparent 12px, var(--paper) 13px) repeat-x;
+    background-size:26px 26px;
+  }
+  .receipt-icon{display:flex; justify-content:center; margin-bottom:8px;}
+  .receipt-head{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:1.3rem; text-align:center; color:var(--ink);}
+  .receipt-sub{text-align:center; font-size:0.72rem; color:var(--ink-soft); margin-top:4px; letter-spacing:0.04em;}
+  .receipt-divider{border:none; border-top:1.5px dashed var(--line); margin:18px 0;}
+  .receipt-lines{min-height:60px;}
+  .receipt-empty{text-align:center; color:var(--ink-soft); font-size:0.83rem; padding:18px 0;}
+  .receipt-line{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:10px;
+    font-size:0.83rem; padding:9px 0; border-bottom:1px dotted var(--line);
+  }
+  .receipt-line .li-name{color:var(--ink); font-weight:500;}
+  .receipt-line .li-meta{color:var(--ink-soft); font-size:0.72rem; margin-top:2px;}
+  .receipt-line .li-amt{white-space:nowrap; font-weight:500;}
+  .li-remove{color:var(--berry); font-size:0.78rem; margin-left:8px; font-weight:700;}
+  .receipt-totals{margin-top:14px; font-size:0.86rem;}
+  .receipt-totals div{display:flex; justify-content:space-between; padding:5px 0;}
+  .receipt-totals .grand{font-size:1.05rem; font-weight:700; color:var(--ink); border-top:1.5px dashed var(--line); margin-top:8px; padding-top:12px;}
+  .receipt-note{text-align:center; font-size:0.7rem; color:var(--ink-soft); margin-top:16px; line-height:1.6;}
+
+  .pulse{animation:pulseGlow .6s ease;}
+  @keyframes pulseGlow{
+    0%{box-shadow:0 30px 56px -14px var(--shadow-warm), 0 10px 20px rgba(58,31,56,0.08);}
+    35%{box-shadow:0 30px 56px -14px rgba(224,151,63,0.55), 0 10px 20px rgba(58,31,56,0.08);}
+    100%{box-shadow:0 30px 56px -14px var(--shadow-warm), 0 10px 20px rgba(58,31,56,0.08);}
+  }
+
+  .success-panel{display:none; text-align:center; padding:6px 4px 10px;}
+  .success-panel.show{display:block;}
+  .success-icon{width:64px; height:64px; margin:0 auto 14px;}
+  .success-panel h4{font-family:var(--font-display); font-weight:600; font-size:1.2rem; color:var(--ink);}
+  .order-number{font-family:var(--font-mono); font-size:0.95rem; color:var(--gold-dark); margin-top:8px; font-weight:500;}
+  .success-detail{font-size:0.83rem; color:var(--ink-soft); margin-top:14px; line-height:1.7; text-align:left;}
+  .success-detail b{color:var(--ink);}
+  .reset-btn{
+    margin-top:18px; padding:11px 22px; border-radius:999px; border:2px solid var(--ink);
+    font-weight:700; font-size:0.85rem; color:var(--ink); transition:background .2s, color .2s;
+  }
+  .reset-btn:hover{background:var(--ink); color:#fff;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:radial-gradient(80% 60% at 85% 0%, #4a2c1c 0%, var(--cocoa-dark) 55%);
+    color:var(--cream); padding:62px 0 26px; position:relative; overflow:hidden;
+  }
+  .footer-wave{position:absolute; top:-1px; left:0; width:100%; height:64px; transform:translateY(-100%);}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; position:relative; z-index:2;}
+  .footer-brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-style:italic; font-size:1.5rem;}
+  .footer-brand svg{width:30px; height:30px;}
+  .footer-tag{color:#cbb6ad; font-size:0.85rem; margin-top:8px; max-width:280px; line-height:1.6;}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col h5{font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:#cbb6ad; margin-bottom:14px;}
+  .footer-col div{font-size:0.88rem; line-height:2.1; color:#f1e4dd;}
+  .footer-bottom{
+    margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.12);
+    font-size:0.78rem; color:#a98e84; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#e0973f"/><path d="M14 18 C14 12 17 9 20 9 C23 9 26 12 26 18 C26 19.6 24.8 21 22.7 21 L17.3 21 C15.2 21 14 19.6 14 18Z" fill="#fff7ec"/><path d="M20 21 L23 32 L17 32 Z" fill="#a9683e"/></svg>
+      Nattamol
+    </div>
+    <div class="nav-links">
+      <a href="#flavors">เมนู</a>
+      <a href="#order">สั่งซื้อ</a>
+      <a href="#contact">ติดต่อ</a>
+    </div>
+    <a class="nav-cta" href="#order">สั่งเลย</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="float-bit" style="top:14%; left:8%; width:34px; animation-delay:0s;">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#7a4426"/><circle cx="16" cy="16" r="4" fill="#a9683e"/></svg>
+  </div>
+  <div class="float-bit" style="top:20%; right:9%; width:30px; animation-delay:1.4s;">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#c0335a"/><circle cx="17" cy="16" r="3.4" fill="#e88aa5"/></svg>
+  </div>
+  <div class="float-bit" style="bottom:10%; left:6%; width:26px; animation-delay:2.2s;">
+    <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="11" fill="#86c79a"/></svg>
+  </div>
+
+  <div class="container">
+    <div class="hero-badge"><span></span>โฮมเมดแท้ ทำสดใหม่ทุกวัน</div>
+    <div class="hero-art">
+      <svg viewBox="0 0 600 470" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="waffle" width="14" height="14" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+            <rect width="14" height="14" fill="#caa17e"/>
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#a9683e" stroke-width="2"/>
+            <line x1="0" y1="0" x2="14" y2="0" stroke="#a9683e" stroke-width="2"/>
+          </pattern>
+          <radialGradient id="gCream" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#fff7ec"/>
+            <stop offset="100%" stop-color="#f4d9b8"/>
+          </radialGradient>
+          <radialGradient id="gMint" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#c9eed4"/>
+            <stop offset="100%" stop-color="#7fbf8e"/>
+          </radialGradient>
+          <radialGradient id="gChoc" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#caa17e"/>
+            <stop offset="100%" stop-color="#8a5a36"/>
+          </radialGradient>
+          <radialGradient id="gGlass" cx="40%" cy="20%" r="80%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#e9d9ea" stop-opacity="0.35"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="300" cy="432" rx="220" ry="16" fill="#b06aa8" opacity="0.35"/>
+
+        <!-- left cone -->
+        <g transform="translate(150,118)">
+          <path d="M-38 6 L38 6 L0 150 Z" fill="url(#waffle)" stroke="#7a4426" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="0" cy="-8" r="56" fill="url(#gCream)" stroke="#e9c79c" stroke-width="1.5"/>
+          <ellipse cx="-18" cy="-28" rx="16" ry="10" fill="#ffffff" opacity="0.4"/>
+          <path d="M-44 4 C -20 -18 20 -18 44 4" fill="none" stroke="#e9c79c" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+          <circle cx="-16" cy="-22" r="3" fill="#a9683e" opacity="0.55"/>
+          <circle cx="10" cy="-30" r="2.4" fill="#a9683e" opacity="0.55"/>
+          <circle cx="20" cy="-10" r="2.8" fill="#a9683e" opacity="0.55"/>
+          <rect x="-4" y="-58" width="7" height="30" rx="3" fill="#8a5a36" transform="rotate(-12 -4 -58)"/>
+        </g>
+
+        <!-- right cone -->
+        <g transform="translate(442,128)">
+          <path d="M-40 6 L40 6 L0 150 Z" fill="url(#waffle)" stroke="#7a4426" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="0" cy="-6" r="58" fill="url(#gMint)" stroke="#bfe6c8" stroke-width="1.5"/>
+          <ellipse cx="-20" cy="-26" rx="16" ry="10" fill="#ffffff" opacity="0.35"/>
+          <circle cx="-18" cy="-24" r="3.6" fill="#5a3a23"/>
+          <circle cx="6" cy="-32" r="3.2" fill="#5a3a23"/>
+          <circle cx="22" cy="-16" r="3" fill="#5a3a23"/>
+          <circle cx="-6" cy="-2" r="3.4" fill="#5a3a23"/>
+          <circle cx="20" cy="6" r="3" fill="#5a3a23"/>
+        </g>
+
+        <!-- back center cone -->
+        <g transform="translate(300,70)">
+          <path d="M-40 10 L40 10 L0 150 Z" fill="url(#waffle)" stroke="#7a4426" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="-6" cy="6" r="58" fill="url(#gChoc)" stroke="#caa17e" stroke-width="1.5"/>
+          <ellipse cx="-24" cy="-14" rx="14" ry="9" fill="#ffffff" opacity="0.25"/>
+          <circle cx="10" cy="-36" r="44" fill="url(#gCream)" stroke="#e9c79c" stroke-width="1.5"/>
+          <ellipse cx="-2" cy="-52" rx="12" ry="7" fill="#ffffff" opacity="0.45"/>
+          <path d="M-10 -64 C 4 -50 -2 -36 14 -28 C 0 -18 18 -8 4 4 C 18 12 6 24 20 32" fill="none" stroke="#3f2317" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-2 -70 q4 14 -3 20" fill="none" stroke="#3f2317" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 -54 q6 12 -1 18" fill="none" stroke="#3f2317" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="-2" cy="-58" r="2.6" fill="#5a3a23"/>
+          <circle cx="20" cy="-44" r="2.4" fill="#5a3a23"/>
+          <circle cx="-22" cy="2" r="2.6" fill="#5a3a23"/>
+        </g>
+
+        <!-- front glass -->
+        <g transform="translate(300,222)">
+          <path d="M-66 0 L66 0 L46 150 C 46 168 -46 168 -46 150 Z" fill="url(#gGlass)" stroke="#ffffff" stroke-width="2"/>
+          <ellipse cx="0" cy="0" rx="66" ry="11" fill="#ffffff" opacity="0.55"/>
+          <path d="M-58 14 L58 14" stroke="#ffffff" stroke-width="1" opacity="0.4"/>
+          <path d="M-50 40 L50 40" stroke="#ffffff" stroke-width="1" opacity="0.3"/>
+
+          <circle cx="-4" cy="-22" r="40" fill="url(#gMint)" stroke="#bfe6c8" stroke-width="1.5"/>
+          <ellipse cx="-18" cy="-36" rx="11" ry="7" fill="#ffffff" opacity="0.4"/>
+          <circle cx="-18" cy="-34" r="2.6" fill="#5a3a23"/>
+          <circle cx="4" cy="-40" r="2.2" fill="#5a3a23"/>
+          <circle cx="14" cy="-20" r="2.4" fill="#5a3a23"/>
+
+          <path d="M-2 -56 C 10 -46 4 -36 16 -30" fill="none" stroke="#3f2317" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M16 -30 q4 18 -2 30" fill="none" stroke="#3f2317" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- raspberry cluster -->
+          <g transform="translate(-28,-30)">
+            <circle cx="0" cy="0" r="4.4" fill="#d8466b"/>
+            <circle cx="6" cy="-2" r="4.4" fill="#e06f8d"/>
+            <circle cx="3" cy="5" r="4.4" fill="#c0335a"/>
+            <circle cx="-5" cy="4" r="4.2" fill="#d8466b"/>
+            <circle cx="-2" cy="-6" r="4.2" fill="#e06f8d"/>
+          </g>
+          <!-- blackberry cluster -->
+          <g transform="translate(30,-12)">
+            <circle cx="0" cy="0" r="4.6" fill="#3c2440"/>
+            <circle cx="6" cy="-3" r="4.4" fill="#54295a"/>
+            <circle cx="4" cy="5" r="4.4" fill="#2c1a30"/>
+            <circle cx="-5" cy="3" r="4.2" fill="#54295a"/>
+          </g>
+          <path d="M22 -36 q10 -10 4 -20 q-10 4 -4 20Z" fill="#5fa876"/>
+        </g>
+
+        <!-- scattered bits -->
+        <g transform="translate(78,360)">
+          <circle cx="0" cy="0" r="13" fill="url(#gChoc)"/>
+          <circle cx="22" cy="18" r="10" fill="url(#gChoc)"/>
+          <circle cx="-6" cy="26" r="8" fill="url(#gChoc)"/>
+        </g>
+        <g transform="translate(508,352)">
+          <circle cx="0" cy="0" r="24" fill="#bfe88f" stroke="#7fbf8e" stroke-width="3"/>
+          <circle cx="0" cy="0" r="15" fill="#eaf6d8"/>
+          <circle cx="-5" cy="-4" r="1.6" fill="#3f2317"/>
+          <circle cx="5" cy="-2" r="1.6" fill="#3f2317"/>
+          <circle cx="0" cy="6" r="1.6" fill="#3f2317"/>
+          <circle cx="6" cy="3" r="1.6" fill="#3f2317"/>
+          <circle cx="-4" cy="5" r="1.6" fill="#3f2317"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">Nattamol ice cream</h1>
+    <svg class="hero-underline" viewBox="0 0 150 14" xmlns="http://www.w3.org/2000/svg"><path d="M2 9 C 30 1 50 13 75 7 C 100 1 120 13 148 6" fill="none" stroke="#e0973f" stroke-width="3" stroke-linecap="round"/></svg>
+    <p class="hero-tagline">ไอศกรีมโฮมเมดทำสดใหม่ทุกวัน ราดซอสช็อกโกแลตเข้มข้น คลุกเบอร์รี่แท้ทุกถ้วย — สั่งง่าย ส่งไว ละลายใจตั้งแต่คำแรก</p>
+    <div class="hero-ctas">
+      <a class="btn-primary" href="#order"><svg viewBox="0 0 20 22" width="17" height="17"><circle cx="10" cy="8" r="6.4" fill="currentColor"/><path d="M10 14 L13.4 21 L6.6 21 Z" fill="currentColor"/></svg>สั่งไอศกรีมตอนนี้</a>
+      <a class="btn-ghost" href="#flavors">ดูเมนูทั้งหมด</a>
+    </div>
+  </div>
+</header>
+
+<section class="flavors reveal" id="flavors">
+  <div class="container">
+    <div class="flavors-head">
+      <span class="eyebrow">เมนูของเรา</span>
+      <h2 class="section-title">เลือกรสที่ใช่ ปรับขนาด<br>เพิ่มลงตะกร้าได้เลย</h2>
+      <p class="section-sub">ทุกรสทำจากวัตถุดิบแท้ ไม่ใส่สารกันบูด เลือกขนาดและจำนวนที่ต้องการ แล้วกดเพิ่มลงตะกร้า รายการจะไปแสดงในใบสั่งซื้อด้านขวาทันที</p>
+    </div>
+
+    <div class="flavor-grid" id="flavorGrid"></div>
+  </div>
+</section>
+
+<section class="order reveal" id="order">
+  <div class="container">
+    <span class="eyebrow">สั่งซื้อ</span>
+    <h2 class="section-title">กรอกข้อมูลของคุณ แล้วดูใบสั่งซื้อ<br>อัปเดตสดทางขวามือ</h2>
+    <p class="section-sub">เพิ่มเมนูจากด้านบน กรอกข้อมูลจัดส่งด้านล่าง ระบบจะคำนวณยอดและแสดงผลให้ทันทีก่อนยืนยัน</p>
+
+    <div class="order-grid">
+      <div class="form-card">
+        <h3>ข้อมูลผู้สั่ง &amp; จัดส่ง</h3>
+        <div class="field-row">
+          <div class="field" id="f-name">
+            <label for="custName">ชื่อผู้รับ</label>
+            <input id="custName" type="text" placeholder="เช่น นัทตามล ใจดี">
+            <div class="field-error-msg">กรุณากรอกชื่อผู้รับ</div>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="custPhone">เบอร์โทร</label>
+            <input id="custPhone" type="tel" placeholder="08x-xxx-xxxx">
+            <div class="field-error-msg">กรุณากรอกเบอร์โทร 9-10 หลัก</div>
+          </div>
+        </div>
+        <div class="field" id="f-address">
+          <label for="custAddress">ที่อยู่จัดส่ง</label>
+          <textarea id="custAddress" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด"></textarea>
+          <div class="field-error-msg">กรุณากรอกที่อยู่จัดส่ง</div>
+        </div>
+        <div class="field">
+          <label for="custNote">หมายเหตุถึงร้าน (ถ้ามี)</label>
+          <input id="custNote" type="text" placeholder="เช่น ไม่ใส่ถั่ว, โทรก่อนส่ง">
+        </div>
+        <button class="confirm-btn" id="confirmBtn">ยืนยันสั่งซื้อ</button>
+      </div>
+
+      <div class="receipt-wrap">
+        <div class="receipt" id="receipt">
+          <div id="receiptBody">
+            <div class="receipt-icon"><svg viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="20" fill="#e0973f"/><path d="M14 18 C14 12 17 9 20 9 C23 9 26 12 26 18 C26 19.6 24.8 21 22.7 21 L17.3 21 C15.2 21 14 19.6 14 18Z" fill="#fff7ec"/><path d="M20 21 L23 32 L17 32 Z" fill="#a9683e"/></svg></div>
+            <div class="receipt-head">Nattamol Ice Cream</div>
+            <div class="receipt-sub">ใบสั่งซื้อของคุณ</div>
+            <hr class="receipt-divider">
+            <div class="receipt-lines" id="receiptLines">
+              <div class="receipt-empty">ยังไม่มีรายการ — เลือกรสไอศกรีมด้านบนเพื่อเริ่มสั่ง</div>
+            </div>
+            <div class="receipt-totals" id="receiptTotals" style="display:none;">
+              <div><span>ยอดรวมสินค้า</span><span id="tSubtotal">฿0</span></div>
+              <div><span>ค่าจัดส่ง</span><span id="tDelivery">฿0</span></div>
+              <div class="grand"><span>ยอดสุทธิ</span><span id="tTotal">฿0</span></div>
+            </div>
+            <div class="receipt-note">ยอดสุทธิรวมค่าจัดส่งแล้ว · ชำระเงินปลายทางหรือโอนได้</div>
+          </div>
+
+          <div class="success-panel" id="successPanel">
+            <svg class="success-icon" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#86c79a"/><path d="M20 33 L28 41 L45 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h4>สั่งซื้อสำเร็จ!</h4>
+            <div class="order-number" id="orderNumber">เลขที่ออเดอร์ NM-0000</div>
+            <div class="success-detail" id="successDetail"></div>
+            <button class="reset-btn" id="resetBtn">สั่งรายการใหม่</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <svg class="footer-wave" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M0,40 C200,90 400,0 600,30 C800,60 1000,10 1200,45 L1200,80 L0,80 Z" fill="#3f2317"/></svg>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#e0973f"/><path d="M14 18 C14 12 17 9 20 9 C23 9 26 12 26 18 C26 19.6 24.8 21 22.7 21 L17.3 21 C15.2 21 14 19.6 14 18Z" fill="#fff7ec"/><path d="M20 21 L23 32 L17 32 Z" fill="#a9683e"/></svg>Nattamol ice cream</div>
+        <p class="footer-tag">ไอศกรีมโฮมเมดทำสดใหม่ทุกวัน จัดส่งทั่วกรุงเทพฯ และปริมณฑล</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>ติดต่อร้าน</h5>
+          <div>โทร 08x-xxx-xxxx<br>เปิดทุกวัน 10:00–20:00</div>
+        </div>
+        <div class="footer-col">
+          <h5>ช่องทาง</h5>
+          <div>Instagram @nattamol.icecream<br>Line @nattamolicecream</div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nattamol Ice Cream</span>
+      <span>ทำด้วยใจ ทุกถ้วย ทุกวัน</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------------- data ----------------
+  const FLAVORS = [
+    {id:'vanilla-berry', name:'Vanilla Berry Crunch', desc:'วานิลลาเข้มข้น ราดช็อกโกแลต คลุกเบอร์รี่สด', base:69, iconClass:'fi-cream', icon:'cream', accent:'#e0973f', accentShadow:'rgba(224,151,63,0.3)'},
+    {id:'double-choc', name:'Double Choc Drizzle', desc:'ดับเบิ้ลช็อกโกแลต ราดซอสเข้มข้น โรยอัลมอนด์อบ', base:79, iconClass:'fi-choc', icon:'choc', accent:'#7a4426', accentShadow:'rgba(122,68,38,0.3)'},
+    {id:'pistachio-mint', name:'Pistachio Mint', desc:'มินต์สดชื่น คลุกช็อกโกแลตชิพ หอมละมุน', base:75, iconClass:'fi-mint', icon:'mint', accent:'#4f9367', accentShadow:'rgba(79,147,103,0.3)'},
+    {id:'berry-sorbet', name:'Mixed Berry Sorbet', desc:'เบอร์รี่รวมสี่ชนิด เปรี้ยวหวานกำลังดี ไม่มีนม', base:65, iconClass:'fi-berry', icon:'berry', accent:'#c0335a', accentShadow:'rgba(192,51,90,0.3)'}
+  ];
+  const SIZE_EXTRA = {Regular:0, Large:25};
+  const DELIVERY_FEE = 30;
+
+  const ICONS = {
+    cream:'<circle cx="23" cy="23" r="19" fill="#fff7ec" stroke="#e9c79c" stroke-width="2"/><ellipse cx="17" cy="16" rx="7" ry="4.5" fill="#ffffff" opacity="0.6"/>',
+    choc:'<circle cx="23" cy="23" r="19" fill="#8a5a36" stroke="#6b4226" stroke-width="2"/><ellipse cx="17" cy="16" rx="7" ry="4.5" fill="#ffffff" opacity="0.22"/>',
+    mint:'<circle cx="23" cy="23" r="19" fill="#7fbf8e" stroke="#4f9367" stroke-width="2"/><ellipse cx="17" cy="16" rx="7" ry="4.5" fill="#ffffff" opacity="0.3"/><circle cx="17" cy="18" r="2" fill="#3f2317"/><circle cx="27" cy="24" r="2" fill="#3f2317"/>',
+    berry:'<circle cx="23" cy="23" r="19" fill="#c0335a" stroke="#841c3d" stroke-width="2"/><ellipse cx="17" cy="16" rx="7" ry="4.5" fill="#ffffff" opacity="0.28"/><circle cx="17" cy="18" r="3" fill="#e88aa5"/><circle cx="28" cy="26" r="3" fill="#e88aa5"/>'
+  };
+
+  // per-card UI state
+  const cardState = {};
+  FLAVORS.forEach(f => cardState[f.id] = {size:'Regular', qty:1});
+
+  // cart: array of {key, flavorId, name, size, qty, unitPrice}
+  let cart = [];
+
+  // ---------------- render flavor cards ----------------
+  const grid = document.getElementById('flavorGrid');
+  grid.innerHTML = FLAVORS.map(f => `
+    <div class="flavor-card" data-id="${f.id}" style="--accent:${f.accent}; --accent-shadow:${f.accentShadow};">
+      <div class="flavor-icon ${f.iconClass}"><svg viewBox="0 0 46 46">${ICONS[f.icon]}</svg></div>
+      <div class="flavor-name">${f.name}</div>
+      <div class="flavor-desc">${f.desc}</div>
+      <div class="flavor-price">เริ่มต้น ฿${f.base}</div>
+      <div class="flavor-controls">
+        <div class="size-toggle" data-role="size">
+          <button type="button" data-size="Regular" class="active">Regular</button>
+          <button type="button" data-size="Large">Large +25</button>
+        </div>
+      </div>
+      <div class="qty-stepper">
+        <button type="button" data-role="dec">−</button>
+        <span data-role="qty">1</span>
+        <button type="button" data-role="inc">+</button>
+      </div>
+      <button class="add-btn" data-role="add">เพิ่มลงตะกร้า</button>
+    </div>
+  `).join('');
+
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.flavor-card');
+    if(!card) return;
+    const id = card.dataset.id;
+    const state = cardState[id];
+
+    if(e.target.matches('[data-size]')){
+      state.size = e.target.dataset.size;
+      card.querySelectorAll('[data-size]').forEach(b => b.classList.toggle('active', b === e.target));
+    }
+    if(e.target.dataset.role === 'inc'){
+      state.qty = Math.min(state.qty + 1, 20);
+      card.querySelector('[data-role="qty"]').textContent = state.qty;
+    }
+    if(e.target.dataset.role === 'dec'){
+      state.qty = Math.max(state.qty - 1, 1);
+      card.querySelector('[data-role="qty"]').textContent = state.qty;
+    }
+    if(e.target.dataset.role === 'add'){
+      addToCart(id, state.size, state.qty);
+      pulseReceipt();
+    }
+  });
+
+  function addToCart(flavorId, size, qty){
+    const flavor = FLAVORS.find(f => f.id === flavorId);
+    const unitPrice = flavor.base + SIZE_EXTRA[size];
+    const key = flavorId + '|' + size;
+    const existing = cart.find(l => l.key === key);
+    if(existing){
+      existing.qty += qty;
+    }else{
+      cart.push({key, flavorId, name:flavor.name, size, qty, unitPrice});
+    }
+    renderReceipt();
+  }
+
+  function removeFromCart(key){
+    cart = cart.filter(l => l.key !== key);
+    renderReceipt();
+  }
+
+  // ---------------- receipt rendering ----------------
+  const linesEl = document.getElementById('receiptLines');
+  const totalsEl = document.getElementById('receiptTotals');
+  const subEl = document.getElementById('tSubtotal');
+  const delEl = document.getElementById('tDelivery');
+  const totEl = document.getElementById('tTotal');
+  const receiptEl = document.getElementById('receipt');
+
+  function renderReceipt(){
+    if(cart.length === 0){
+      linesEl.innerHTML = '<div class="receipt-empty">ยังไม่มีรายการ — เลือกรสไอศกรีมด้านบนเพื่อเริ่มสั่ง</div>';
+      totalsEl.style.display = 'none';
+      return;
+    }
+    linesEl.innerHTML = cart.map(l => `
+      <div class="receipt-line">
+        <div>
+          <div class="li-name">${l.name}</div>
+          <div class="li-meta">${l.size} × ${l.qty}</div>
+        </div>
+        <div style="display:flex; align-items:flex-start;">
+          <span class="li-amt">฿${l.unitPrice * l.qty}</span>
+          <button class="li-remove" data-key="${l.key}" type="button">×</button>
+        </div>
+      </div>
+    `).join('');
+
+    const subtotal = cart.reduce((s,l) => s + l.unitPrice * l.qty, 0);
+    const delivery = DELIVERY_FEE;
+    const total = subtotal + delivery;
+    subEl.textContent = '฿' + subtotal;
+    delEl.textContent = '฿' + delivery;
+    totEl.textContent = '฿' + total;
+    totalsEl.style.display = 'block';
+  }
+
+  linesEl.addEventListener('click', e => {
+    if(e.target.matches('.li-remove')){
+      removeFromCart(e.target.dataset.key);
+    }
+  });
+
+  function pulseReceipt(){
+    receiptEl.classList.remove('pulse');
+    void receiptEl.offsetWidth;
+    receiptEl.classList.add('pulse');
+  }
+
+  // ---------------- form + confirm ----------------
+  const nameInput = document.getElementById('custName');
+  const phoneInput = document.getElementById('custPhone');
+  const addressInput = document.getElementById('custAddress');
+  const noteInput = document.getElementById('custNote');
+  const confirmBtn = document.getElementById('confirmBtn');
+
+  function setFieldError(fieldId, hasError){
+    document.getElementById(fieldId).classList.toggle('error', hasError);
+  }
+
+  function validate(){
+    let ok = true;
+    const phoneDigits = phoneInput.value.replace(/\D/g,'');
+
+    if(nameInput.value.trim().length < 2){ setFieldError('f-name', true); ok = false; } else setFieldError('f-name', false);
+    if(phoneDigits.length < 9 || phoneDigits.length > 10){ setFieldError('f-phone', true); ok = false; } else setFieldError('f-phone', false);
+    if(addressInput.value.trim().length < 5){ setFieldError('f-address', true); ok = false; } else setFieldError('f-address', false);
+    if(cart.length === 0){ ok = false; pulseReceipt(); }
+
+    return ok;
+  }
+
+  confirmBtn.addEventListener('click', () => {
+    if(!validate()) return;
+
+    const subtotal = cart.reduce((s,l) => s + l.unitPrice * l.qty, 0);
+    const total = subtotal + DELIVERY_FEE;
+    const orderNo = 'NM-' + Math.floor(1000 + Math.random()*9000);
+    const eta = 25 + Math.floor(Math.random()*15);
+
+    document.getElementById('orderNumber').textContent = 'เลขที่ออเดอร์ ' + orderNo;
+    document.getElementById('successDetail').innerHTML = `
+      <b>ผู้รับ:</b> ${escapeHtml(nameInput.value.trim())}<br>
+      <b>โทร:</b> ${escapeHtml(phoneInput.value.trim())}<br>
+      <b>ที่อยู่:</b> ${escapeHtml(addressInput.value.trim())}<br>
+      ${noteInput.value.trim() ? '<b>หมายเหตุ:</b> ' + escapeHtml(noteInput.value.trim()) + '<br>' : ''}
+      <b>รายการ:</b> ${cart.map(l => `${l.name} (${l.size}×${l.qty})`).join(', ')}<br>
+      <b>ยอดสุทธิ:</b> ฿${total}<br>
+      <b>คาดว่าถึงใน:</b> ${eta} นาที
+    `;
+
+    document.getElementById('receiptBody').style.display = 'none';
+    document.getElementById('successPanel').classList.add('show');
+    pulseReceipt();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    cart = [];
+    nameInput.value = '';
+    phoneInput.value = '';
+    addressInput.value = '';
+    noteInput.value = '';
+    ['f-name','f-phone','f-address'].forEach(id => setFieldError(id, false));
+    renderReceipt();
+    document.getElementById('receiptBody').style.display = 'block';
+    document.getElementById('successPanel').classList.remove('show');
+  });
+
+  function escapeHtml(str){
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // ---------------- scroll reveal ----------------
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('in'); });
+  }, {threshold:0.12});
+  revealEls.forEach(el => io.observe(el));
+
+  const navEl = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  renderReceipt();
+</script>
+</body>
+</html>
